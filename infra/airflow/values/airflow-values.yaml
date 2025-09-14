@@ -1,0 +1,39 @@
+# Minimal example values. Harden for production.
+images:
+  airflow:
+    repository: apache/airflow
+    tag: 2.10.2
+
+airflow:
+  executor: KubernetesExecutor
+  config:
+    AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+    AIRFLOW__API__AUTH_BACKENDS: "airflow.api.auth.backend.basic_auth"
+  extraEnv:
+    - name: DATABRICKS_HOST
+      valueFrom:
+        secretKeyRef:
+          name: databricks
+          key: host
+    - name: DATABRICKS_TOKEN
+      valueFrom:
+        secretKeyRef:
+          name: databricks
+          key: token
+
+airflowDatabase:
+  enabled: true
+  postgresql:
+    enabled: true
+
+web:
+  service:
+    type: ClusterIP
+
+# Ingress example (disabled by default)
+ingress:
+  enabled: false
+
+dags:
+  persistence:
+    enabled: false

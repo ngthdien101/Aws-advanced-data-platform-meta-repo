@@ -1,0 +1,12 @@
+my_dbt_project:
+  target: dev
+  outputs:
+    dev:
+      type: databricks
+      method: http
+      host: ${DATABRICKS_HOST}
+      token: ${DATABRICKS_TOKEN}
+      http_path: "/sql/1.0/warehouses/xxxxx"  # or a cluster http_path
+      catalog: main
+      schema: analytics
+      threads: 4
